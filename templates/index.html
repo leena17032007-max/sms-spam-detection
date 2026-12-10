@@ -1,1 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Detection System</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SMS Spam Detection</h1>
+
+        <p>Enter your message below to check whether it is spam.</p>
+
+        <form method="POST">
+
+            <textarea
+            name="message"
+            rows="5"
+            placeholder="Enter your message here..."
+            required>{{ message | default('', true) }}</textarea>
+
+            <br><br>
+
+            <button type="submit">Check Message</button>
+            <button type="button" class="clear-button"
+            onclick="document.querySelector('textarea[name=message]').value = '';">
+            Clear
+        </button>
+        </form>
+
+        <h2 class="{% if result == 'SPAM MESSAGE' %}spam{% elif result == 'NOT SPAM MESSAGE' %}safe{% endif %}">
+    {{ result }}
+</h2>      
+
+    </div>
+
+</body>
+</html>
